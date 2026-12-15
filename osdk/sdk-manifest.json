@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tadori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTadori",
+  "ontologySha256": "b5401c4be9fc32716a344c2ce7e996bbacfb0fabbd003d50122ae5e6ef58823b",
+  "ontologyMetadataSha256": "2db322689cee29ff41261450d62ed8c1396b432c38e0fdbbfb7cf6d8c90460fc",
+  "sdkTreeSha256": "ec78a3a69aff41404dc71efe9e7d29a3d03085799650fb44e2032d7b0a21e0b2",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b47a3201966467a9c53fc35dd6bdcabf0bd068914598eb404e1e861bc3b36cba"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e82c8557bf843d65866d81af5731b284a41663fe770d6ca00119d1e51cee1091"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2daee8dd46b278cdc6805ed6e1660871504cda6131439ff3d8d2fcc2290a42ac"
+    },
+    {
+      "path": "sdk/ontology/actions/generateTraceReport.ts",
+      "sha256": "f354171cf0a1070ad9abced72f11fd6b28431e68992ac593b1c425b8500712d6"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestThreatActor.ts",
+      "sha256": "f6c0c93f7e1a992877efdb609e002de939205d02fe40f3f902be552dab22de6f"
+    },
+    {
+      "path": "sdk/ontology/actions/openInvestigationCase.ts",
+      "sha256": "62303fd4bcb66efc0f3332b9e30aab811281c59a892bd8c6f59f9e5c9790ea14"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAttributionFinding.ts",
+      "sha256": "5c220a5a4468f219f01e59b5483c257b3fe651770c2953a88d0330ab8be2a7b5"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSilenReview.ts",
+      "sha256": "af8337c7f6ff27f344061ef88ddefc2aae3b37868091868d8b3dc667240b9996"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "533d7a80b945d0f9357611562c6fc7e1df0de9064887b16589ecb499c90cbb21"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1fb7f7cc67eab4041c22c79a05106f97f5355d40540be1452f8d9e72f37d7d2d"
+    },
+    {
+      "path": "sdk/ontology/objects/AttributionFinding.ts",
+      "sha256": "a1357d78a841e8fed2333ddfdbb08a27843c50e9876f756e29066f159d220f2c"
+    },
+    {
+      "path": "sdk/ontology/objects/InvestigationCase.ts",
+      "sha256": "f6a70ea586eac4d5aa70cd531d6e0b14b6adb558a1a0b3a6704bfbcde42a0a3c"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenTadoriReview.ts",
+      "sha256": "7ab6d62efd842ee947ef476a07e8ee7634afdef64fe3bc743be5deefa4892262"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialVector.ts",
+      "sha256": "45a43593574d88ede5818695ed994a7afb9e7e877e3b99632910f93bb9e7f7d8"
+    },
+    {
+      "path": "sdk/ontology/objects/ThreatActor.ts",
+      "sha256": "8aaeddec11b89cc4ab00d71757259a08c80cd5d92578fda97ac767c32680affd"
+    },
+    {
+      "path": "sdk/ontology/objects/TraceReport.ts",
+      "sha256": "daacbe815e159b6e4d9a7f6b4ff3872d4a84f43f6220ed67928983df2e600607"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

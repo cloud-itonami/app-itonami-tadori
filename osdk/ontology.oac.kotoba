@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tadori
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tadorithreatobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tadori")
+  (:iri-base "https://itonami.cloud/ns/tadori-threat-observatory#")
+
+  (class :tadori-threat-observatory/ThreatActor
+    (:extends [:kotoba/Resource])
+    (:implements [:tadori-threat-observatory/DomainGovernedArtifact])
+    (:primary-key :tadori-threat-observatory/entityId)
+    (:required [:tadori-threat-observatory/entityId :tadori-threat-observatory/alias :tadori-threat-observatory/originRegion :tadori-threat-observatory/riskScore :tadori-threat-observatory/firstSeen :tadori-threat-observatory/isActive :tadori-threat-observatory/postId])
+    (:invariant "An actor cannot transition to isActive=true without at least one AttributionFinding linked.")
+    (:meaning "governance"))
+
+  (class :tadori-threat-observatory/InvestigationCase
+    (:extends [:kotoba/Resource])
+    (:implements [:tadori-threat-observatory/DomainGovernedArtifact])
+    (:primary-key :tadori-threat-observatory/caseId)
+    (:required [:tadori-threat-observatory/caseId :tadori-threat-observatory/mandateTitle :tadori-threat-observatory/status :tadori-threat-observatory/openedAt :tadori-threat-observatory/priority :tadori-threat-observatory/charterGatePassed :tadori-threat-observatory/entityId])
+    (:invariant "charterGatePassed must be true before status transitions from draft to active.")
+    (:meaning "authorization"))
+
+  (class :tadori-threat-observatory/AttributionFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:tadori-threat-observatory/DomainGovernedArtifact])
+    (:primary-key :tadori-threat-observatory/findingId)
+    (:required [:tadori-threat-observatory/findingId :tadori-threat-observatory/confidence :tadori-threat-observatory/method :tadori-threat-observatory/evidenceHash :tadori-threat-observatory/determinedAt :tadori-threat-observatory/caseId :tadori-threat-observatory/reviewId])
+    (:invariant "isComplete=true requires traceDepth >= 1 and both sourceNode and destinationNode are non-null.")
+    (:meaning "integrity"))
+
+  (class :tadori-threat-observatory/TraceReport
+    (:extends [:kotoba/Resource])
+    (:implements [:tadori-threat-observatory/DomainGovernedArtifact])
+    (:primary-key :tadori-threat-observatory/reportId)
+    (:required [:tadori-threat-observatory/reportId :tadori-threat-observatory/traceDepth :tadori-threat-observatory/sourceNode :tadori-threat-observatory/destinationNode :tadori-threat-observatory/generatedAt :tadori-threat-observatory/isComplete :tadori-threat-observatory/findingId])
+    (:invariant "A finding cannot be promoted to confirmed until a SilenTadoriReview with verdict=approve exists.")
+    (:meaning "quality"))
+
+  (class :tadori-threat-observatory/SocialVector
+    (:extends [:kotoba/Resource])
+    (:implements [:tadori-threat-observatory/DomainGovernedArtifact])
+    (:primary-key :tadori-threat-observatory/postId)
+    (:required [:tadori-threat-observatory/postId :tadori-threat-observatory/platform :tadori-threat-observatory/contentHash :tadori-threat-observatory/postedAt :tadori-threat-observatory/ingestedAt :tadori-threat-observatory/isFlagged])
+    (:invariant "No two SocialVector records may share the same contentHash within a single ingest cycle.")
+    (:meaning "idempotency"))
+
+  (class :tadori-threat-observatory/SilenTadoriReview
+    (:extends [:kotoba/Resource])
+    (:implements [:tadori-threat-observatory/DomainGovernedArtifact])
+    (:primary-key :tadori-threat-observatory/reviewId)
+    (:required [:tadori-threat-observatory/reviewId :tadori-threat-observatory/reviewerId :tadori-threat-observatory/verdict :tadori-threat-observatory/reviewedAt :tadori-threat-observatory/notes])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A review record produced by the Silen Tadori process for quality assurance on findings."))
+
+  (relation :tadori-threat-observatory/actorAttributedToCase
+    (:from :tadori-threat-observatory/ThreatActor)
+    (:to :tadori-threat-observatory/InvestigationCase)
+    (:foreign-key :tadori-threat-observatory/entityId))
+
+  (relation :tadori-threat-observatory/caseHasFinding
+    (:from :tadori-threat-observatory/InvestigationCase)
+    (:to :tadori-threat-observatory/AttributionFinding)
+    (:foreign-key :tadori-threat-observatory/caseId))
+
+  (relation :tadori-threat-observatory/findingTracedByReport
+    (:from :tadori-threat-observatory/AttributionFinding)
+    (:to :tadori-threat-observatory/TraceReport)
+    (:foreign-key :tadori-threat-observatory/findingId))
+
+  (relation :tadori-threat-observatory/socialVectorLinkedToActor
+    (:from :tadori-threat-observatory/SocialVector)
+    (:to :tadori-threat-observatory/ThreatActor)
+    (:foreign-key :tadori-threat-observatory/postId))
+
+  (relation :tadori-threat-observatory/reviewCoversFinding
+    (:from :tadori-threat-observatory/SilenTadoriReview)
+    (:to :tadori-threat-observatory/AttributionFinding)
+    (:foreign-key :tadori-threat-observatory/reviewId))
+
+  (action :tadori-threat-observatory/ingest-threat-actor
+    (:target :tadori-threat-observatory/ThreatActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a ThreatActor record from OFAC or Malak intelligence feeds."))
+
+  (action :tadori-threat-observatory/open-investigation-case
+    (:target :tadori-threat-observatory/InvestigationCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a new case mandate and validate charter gates before activation."))
+
+  (action :tadori-threat-observatory/record-attribution-finding
+    (:target :tadori-threat-observatory/AttributionFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log an attribution result with confidence score and evidence hash."))
+
+  (action :tadori-threat-observatory/generate-trace-report
+    (:target :tadori-threat-observatory/TraceReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a Malak trace report for a given attribution finding."))
+
+  (action :tadori-threat-observatory/submit-silen-review
+    (:target :tadori-threat-observatory/SilenTadoriReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a quality review verdict on an attribution finding."))
+
+)
