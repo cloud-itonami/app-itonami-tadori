@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { InvestigationCase } from './InvestigationCase.js';
 import type { SocialVector } from './SocialVector.js';
+import type { AttributionFinding } from './AttributionFinding.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +22,7 @@ import type {
 export namespace ThreatActor {
   export type PropertyKeys =
     | 'alias'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,15 +30,19 @@ export namespace ThreatActor {
     | 'firstSeen'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
     | 'originRegion'
-    | 'postId'
+    | 'repositoryAnchorId'
     | 'riskScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attributedCases: InvestigationCase.ObjectSet;
-    readonly socialVector: $SingleLinkAccessor<SocialVector>;
+    readonly associatedVectors: SocialVector.ObjectSet;
+    readonly attributingFinding: $SingleLinkAccessor<AttributionFinding>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly targetingCase: $SingleLinkAccessor<InvestigationCase>;
   }
 
   export interface Props {
@@ -44,6 +52,12 @@ export namespace ThreatActor {
      *   display name: 'Alias'
      */
     readonly alias: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +103,21 @@ export namespace ThreatActor {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OriginRegion'
      */
     readonly originRegion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly postId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +166,7 @@ export interface ThreatActor extends $ObjectTypeDefinition {
     strictProps: ThreatActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThreatActor';
-    description: 'An adversary entity tracked by the Tadori observatory, sourced from OFAC and Malak trace feeds.';
+    description: 'A tracked adversary entity ingested from threat intelligence feeds, OFAC listings, or Malak trace reports.';
     displayName: 'Threat Actor';
     icon: {
       type: 'blueprint';
@@ -155,14 +175,17 @@ export interface ThreatActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attributedCases: $ObjectMetadata.Link<InvestigationCase, true>;
-      socialVector: $ObjectMetadata.Link<SocialVector, false>;
+      associatedVectors: $ObjectMetadata.Link<SocialVector, true>;
+      attributingFinding: $ObjectMetadata.Link<AttributionFinding, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      targetingCase: $ObjectMetadata.Link<InvestigationCase, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,6 +197,12 @@ export interface ThreatActor extends $ObjectTypeDefinition {
        *   display name: 'Alias'
        */
       alias: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +248,21 @@ export interface ThreatActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OriginRegion'
        */
       originRegion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'RepositoryAnchorId'
        */
-      postId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

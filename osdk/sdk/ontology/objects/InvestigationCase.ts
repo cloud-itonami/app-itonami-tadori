@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ThreatActor } from './ThreatActor.js';
-import type { AttributionFinding } from './AttributionFinding.js';
+import type { TraceReport } from './TraceReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +18,46 @@ import type {
 
 export namespace InvestigationCase {
   export type PropertyKeys =
-    | 'caseId'
-    | 'charterGatePassed'
+    | 'canonicalTargetId'
+    | 'caseTitle'
+    | 'closedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mandateTitle'
+    | 'mandateDigest'
+    | 'ontologyVerificationState'
     | 'openedAt'
-    | 'priority'
+    | 'repositoryAnchorId'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actor: $SingleLinkAccessor<ThreatActor>;
-    readonly findings: AttributionFinding.ObjectSet;
+    readonly coveringReport: $SingleLinkAccessor<TraceReport>;
+    readonly targetedActors: ThreatActor.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CharterGatePassed'
+     *   display name: 'CaseTitle'
      */
-    readonly charterGatePassed: $PropType['boolean'] | undefined;
+    readonly caseTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedAt'
+     */
+    readonly closedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,7 +75,7 @@ export namespace InvestigationCase {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,9 +91,15 @@ export namespace InvestigationCase {
     /**
      *   property status: active
      *
-     *   display name: 'MandateTitle'
+     *   display name: 'MandateDigest'
      */
-    readonly mandateTitle: $PropType['string'] | undefined;
+    readonly mandateDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +109,9 @@ export namespace InvestigationCase {
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +151,16 @@ export interface InvestigationCase extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'InvestigationCase';
-  primaryKeyApiName: 'caseId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: InvestigationCase.ObjectSet;
     props: InvestigationCase.Props;
     linksType: InvestigationCase.Links;
     strictProps: InvestigationCase.StrictProps;
-    requiredProps: 'caseId';
+    requiredProps: 'entityId';
     apiName: 'InvestigationCase';
-    description: 'A formal case mandate opened by the Tadori system to investigate a threat cluster.';
+    description: 'An open or closed case mandating attribution and trace analysis against one or more threat actors.';
     displayName: 'Investigation Case';
     icon: {
       type: 'blueprint';
@@ -155,31 +169,37 @@ export interface InvestigationCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actor: $ObjectMetadata.Link<ThreatActor, false>;
-      findings: $ObjectMetadata.Link<AttributionFinding, true>;
+      coveringReport: $ObjectMetadata.Link<TraceReport, false>;
+      targetedActors: $ObjectMetadata.Link<ThreatActor, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'caseId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CanonicalTargetId'
        */
-      caseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CharterGatePassed'
+       *   display name: 'CaseTitle'
        */
-      charterGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      caseTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedAt'
+       */
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,7 +217,7 @@ export interface InvestigationCase extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +233,15 @@ export interface InvestigationCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MandateTitle'
+       *   display name: 'MandateDigest'
        */
-      mandateTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      mandateDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +251,9 @@ export interface InvestigationCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'RepositoryAnchorId'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +275,7 @@ export interface InvestigationCase extends $ObjectTypeDefinition {
     };
     rid: 'ri.InvestigationCase';
     status: 'ACTIVE';
-    titleProperty: 'caseId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +285,7 @@ export const InvestigationCase = {
   type: 'object',
   apiName: 'InvestigationCase',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'caseId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.InvestigationCase',

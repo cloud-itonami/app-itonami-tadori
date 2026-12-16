@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AttributionFinding } from './AttributionFinding.js';
+import type { InvestigationCase } from './InvestigationCase.js';
+import type { SilenTadoriReview } from './SilenTadoriReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,32 @@ import type {
 
 export namespace TraceReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationNode'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'findingId'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'isComplete'
-    | 'reportId'
-    | 'sourceNode'
-    | 'traceDepth'
+    | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'traceChainDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly finding: $SingleLinkAccessor<AttributionFinding>;
+    readonly coveredCases: InvestigationCase.ObjectSet;
+    readonly gatingReview: $SingleLinkAccessor<SilenTadoriReview>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,27 +53,21 @@ export namespace TraceReport {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationNode'
-     */
-    readonly destinationNode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
+     *   display name: 'ExecutionMode'
      */
-    readonly findingId: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +83,27 @@ export namespace TraceReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'NodeCount'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly nodeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceNode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceNode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TraceDepth'
+     *   display name: 'TraceChainDigest'
      */
-    readonly traceDepth: $PropType['integer'] | undefined;
+    readonly traceChainDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +137,16 @@ export interface TraceReport extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TraceReport';
-  primaryKeyApiName: 'reportId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TraceReport.ObjectSet;
     props: TraceReport.Props;
     linksType: TraceReport.Links;
     strictProps: TraceReport.StrictProps;
-    requiredProps: 'reportId';
+    requiredProps: 'entityId';
     apiName: 'TraceReport';
-    description: 'A Malak trace report documenting the full path of a threat through the mesh.';
+    description: 'A Malak trace report artifact documenting the full attribution chain from intake to finding.';
     displayName: 'Trace Report';
     icon: {
       type: 'blueprint';
@@ -153,18 +155,25 @@ export interface TraceReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      finding: $ObjectMetadata.Link<AttributionFinding, false>;
+      coveredCases: $ObjectMetadata.Link<InvestigationCase, true>;
+      gatingReview: $ObjectMetadata.Link<SilenTadoriReview, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reportId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,27 +183,21 @@ export interface TraceReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationNode'
-       */
-      destinationNode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
+       *   display name: 'ExecutionMode'
        */
-      findingId: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +213,27 @@ export interface TraceReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'NodeCount'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'OntologyVerificationState'
        */
-      reportId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceNode'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceNode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TraceDepth'
+       *   display name: 'TraceChainDigest'
        */
-      traceDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      traceChainDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +249,7 @@ export interface TraceReport extends $ObjectTypeDefinition {
     };
     rid: 'ri.TraceReport';
     status: 'ACTIVE';
-    titleProperty: 'reportId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +259,7 @@ export const TraceReport = {
   type: 'object',
   apiName: 'TraceReport',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reportId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TraceReport',

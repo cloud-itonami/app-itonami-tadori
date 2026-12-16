@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateTraceReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    destinationNode: {
-      displayName: 'DestinationNode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,22 +29,22 @@ export namespace generateTraceReport {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    findingId: {
-      displayName: 'FindingId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -53,29 +53,29 @@ export namespace generateTraceReport {
       nullable: false;
       type: 'string';
     };
-    isComplete: {
-      displayName: 'IsComplete';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    reportId: {
-      displayName: 'ReportId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourceNode: {
-      displayName: 'SourceNode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    traceDepth: {
-      displayName: 'TraceDepth';
+    nodeCount: {
+      displayName: 'NodeCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    traceChainDigest: {
+      displayName: 'TraceChainDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +92,30 @@ export namespace generateTraceReport {
   };
 
   /**
-   * Produce a Malak trace report for a given attribution finding.
+   * Generate a Malak trace report artifact from the current attribution chain for a case.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly destinationNode: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly reportId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceNode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly traceDepth: ActionParam.PrimitiveType<'integer'>;
+    readonly traceChainDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +125,7 @@ export namespace generateTraceReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Produce a Malak trace report for a given attribution finding.
+     * Generate a Malak trace report artifact from the current attribution chain for a case.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateTraceReport.Params,
@@ -140,30 +140,30 @@ export namespace generateTraceReport {
 }
 
 /**
- * Produce a Malak trace report for a given attribution finding.
+ * Generate a Malak trace report artifact from the current attribution chain for a case.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} destinationNode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [findingId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
- * @param {ActionParam.PrimitiveType<"string">} reportId
- * @param {ActionParam.PrimitiveType<"string">} sourceNode
- * @param {ActionParam.PrimitiveType<"integer">} traceDepth
+ * @param {ActionParam.PrimitiveType<"integer">} nodeCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} traceChainDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateTraceReport extends ActionDefinition<generateTraceReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateTraceReport';
-    description: 'Produce a Malak trace report for a given attribution finding.';
+    description: 'Generate a Malak trace report artifact from the current attribution chain for a case.';
     displayName: 'Generate Trace Report';
     modifiedEntities: {
       TraceReport: {

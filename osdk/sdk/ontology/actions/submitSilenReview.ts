@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
+    decision: {
+      displayName: 'Decision';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,8 +53,14 @@ export namespace submitSilenReview {
       nullable: false;
       type: 'string';
     };
-    notes: {
-      displayName: 'Notes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -53,12 +77,6 @@ export namespace submitSilenReview {
       nullable: false;
       type: 'string';
     };
-    reviewId: {
-      displayName: 'ReviewId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -71,45 +89,43 @@ export namespace submitSilenReview {
       nullable: false;
       type: 'string';
     };
-    verdict: {
-      displayName: 'Verdict';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Submit a quality review verdict on an attribution finding.
+   * Submit a Silen-mode governance review decision on a pending trace report.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly decision: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly notes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reviewedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly reviewerId: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewId: ActionParam.PrimitiveType<'string'>;
-
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verdict: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a quality review verdict on an attribution finding.
+     * Submit a Silen-mode governance review decision on a pending trace report.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitSilenReview.Params,
@@ -124,28 +140,30 @@ export namespace submitSilenReview {
 }
 
 /**
- * Submit a quality review verdict on an attribution finding.
+ * Submit a Silen-mode governance review decision on a pending trace report.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} decision
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [notes]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} reviewedAt
  * @param {ActionParam.PrimitiveType<"string">} reviewerId
- * @param {ActionParam.PrimitiveType<"string">} reviewId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdict
  */
 export interface submitSilenReview extends ActionDefinition<submitSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitSilenReview';
-    description: 'Submit a quality review verdict on an attribution finding.';
+    description: 'Submit a Silen-mode governance review decision on a pending trace report.';
     displayName: 'Submit Silen Review';
     modifiedEntities: {
       SilenTadoriReview: {

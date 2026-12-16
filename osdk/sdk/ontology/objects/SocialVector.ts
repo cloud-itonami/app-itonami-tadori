@@ -17,30 +17,38 @@ import type {
 
 export namespace SocialVector {
   export type PropertyKeys =
-    | 'contentHash'
+    | 'canonicalTargetId'
+    | 'capturedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ingestedAt'
-    | 'isFlagged'
+    | 'ontologyVerificationState'
     | 'platform'
-    | 'postedAt'
-    | 'postId'
+    | 'postContentDigest'
+    | 'repositoryAnchorId'
+    | 'stateMachineState'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly linkedActors: ThreatActor.ObjectSet;
+    readonly associatedActor: $SingleLinkAccessor<ThreatActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedAt'
+     */
+    readonly capturedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +64,12 @@ export namespace SocialVector {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,15 +82,9 @@ export namespace SocialVector {
     /**
      *   property status: active
      *
-     *   display name: 'IngestedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ingestedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsFlagged'
-     */
-    readonly isFlagged: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +94,21 @@ export namespace SocialVector {
     /**
      *   property status: active
      *
-     *   display name: 'PostedAt'
+     *   display name: 'PostContentDigest'
      */
-    readonly postedAt: $PropType['timestamp'] | undefined;
+    readonly postContentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly postId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StateMachineState'
+     */
+    readonly stateMachineState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface SocialVector extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SocialVector';
-  primaryKeyApiName: 'postId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SocialVector.ObjectSet;
     props: SocialVector.Props;
     linksType: SocialVector.Links;
     strictProps: SocialVector.StrictProps;
-    requiredProps: 'postId';
+    requiredProps: 'entityId';
     apiName: 'SocialVector';
-    description: 'A social media post or signal ingested from the social method pipeline.';
+    description: 'A social media post or channel tracked through the state machine for adversary communication monitoring.';
     displayName: 'Social Vector';
     icon: {
       type: 'blueprint';
@@ -146,24 +160,30 @@ export interface SocialVector extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      linkedActors: $ObjectMetadata.Link<ThreatActor, true>;
+      associatedActor: $ObjectMetadata.Link<ThreatActor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'postId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'CanonicalTargetId'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedAt'
+       */
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +199,12 @@ export interface SocialVector extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,15 +217,9 @@ export interface SocialVector extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsFlagged'
-       */
-      isFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +229,21 @@ export interface SocialVector extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostedAt'
+       *   display name: 'PostContentDigest'
        */
-      postedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      postContentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'RepositoryAnchorId'
        */
-      postId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StateMachineState'
+       */
+      stateMachineState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface SocialVector extends $ObjectTypeDefinition {
     };
     rid: 'ri.SocialVector';
     status: 'ACTIVE';
-    titleProperty: 'postId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const SocialVector = {
   type: 'object',
   apiName: 'SocialVector',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'postId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SocialVector',

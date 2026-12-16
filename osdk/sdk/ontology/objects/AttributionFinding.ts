@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InvestigationCase } from './InvestigationCase.js';
-import type { TraceReport } from './TraceReport.js';
-import type { SilenTadoriReview } from './SilenTadoriReview.js';
+import type { ThreatActor } from './ThreatActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +17,32 @@ import type {
 
 export namespace AttributionFinding {
   export type PropertyKeys =
-    | 'caseId'
+    | 'canonicalTargetId'
     | 'confidence'
     | 'createdAt'
-    | 'determinedAt'
     | 'egressPermitted'
-    | 'evidenceHash'
+    | 'entityId'
     | 'executionMode'
-    | 'findingId'
+    | 'findingTimestamp'
     | 'governanceStatus'
+    | 'isVerified'
     | 'method'
-    | 'reviewId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly case: $SingleLinkAccessor<InvestigationCase>;
-    readonly review: $SingleLinkAccessor<SilenTadoriReview>;
-    readonly traceReports: TraceReport.ObjectSet;
+    readonly attributedActors: ThreatActor.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,21 +58,15 @@ export namespace AttributionFinding {
     /**
      *   property status: active
      *
-     *   display name: 'DeterminedAt'
-     */
-    readonly determinedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceHash'
+     *   display name: 'EntityId'
      */
-    readonly evidenceHash: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -85,9 +76,9 @@ export namespace AttributionFinding {
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
+     *   display name: 'FindingTimestamp'
      */
-    readonly findingId: $PropType['string'];
+    readonly findingTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +88,27 @@ export namespace AttributionFinding {
     /**
      *   property status: active
      *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Method'
      */
     readonly method: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,16 +142,16 @@ export interface AttributionFinding extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AttributionFinding';
-  primaryKeyApiName: 'findingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AttributionFinding.ObjectSet;
     props: AttributionFinding.Props;
     linksType: AttributionFinding.Links;
     strictProps: AttributionFinding.StrictProps;
-    requiredProps: 'findingId';
+    requiredProps: 'entityId';
     apiName: 'AttributionFinding';
-    description: 'An attribution result linking a threat actor to a specific action or infrastructure.';
+    description: 'A discrete attribution result linking a threat actor to a specific social vector or infrastructure node.';
     displayName: 'Attribution Finding';
     icon: {
       type: 'blueprint';
@@ -157,26 +160,24 @@ export interface AttributionFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      case: $ObjectMetadata.Link<InvestigationCase, false>;
-      review: $ObjectMetadata.Link<SilenTadoriReview, false>;
-      traceReports: $ObjectMetadata.Link<TraceReport, true>;
+      attributedActors: $ObjectMetadata.Link<ThreatActor, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'findingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CanonicalTargetId'
        */
-      caseId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,21 +193,15 @@ export interface AttributionFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeterminedAt'
-       */
-      determinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceHash'
+       *   display name: 'EntityId'
        */
-      evidenceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +211,9 @@ export interface AttributionFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
+       *   display name: 'FindingTimestamp'
        */
-      findingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      findingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +223,27 @@ export interface AttributionFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Method'
        */
       method: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,7 +259,7 @@ export interface AttributionFinding extends $ObjectTypeDefinition {
     };
     rid: 'ri.AttributionFinding';
     status: 'ACTIVE';
-    titleProperty: 'findingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +269,7 @@ export const AttributionFinding = {
   type: 'object',
   apiName: 'AttributionFinding',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'findingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AttributionFinding',
