@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openInvestigationCase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    caseId: {
-      displayName: 'CaseId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    caseTitle: {
+      displayName: 'CaseTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    charterGatePassed: {
-      displayName: 'CharterGatePassed';
+    closedAt: {
+      displayName: 'ClosedAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -38,7 +44,7 @@ export namespace openInvestigationCase {
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -53,23 +59,29 @@ export namespace openInvestigationCase {
       nullable: false;
       type: 'string';
     };
-    mandateTitle: {
-      displayName: 'MandateTitle';
+    mandateDigest: {
+      displayName: 'MandateDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     openedAt: {
       displayName: 'OpenedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    priority: {
-      displayName: 'Priority';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     status: {
       displayName: 'Status';
@@ -92,28 +104,32 @@ export namespace openInvestigationCase {
   };
 
   /**
-   * Open a new case mandate and validate charter gates before activation.
+   * Open a new investigation case with a charter mandate digest and initial status.
    */
   export interface Params {
-    readonly caseId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly charterGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly caseTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly closedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mandateTitle: ActionParam.PrimitiveType<'string'>;
+    readonly mandateDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly openedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly priority?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace openInvestigationCase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Open a new case mandate and validate charter gates before activation.
+     * Open a new investigation case with a charter mandate digest and initial status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openInvestigationCase.Params,
@@ -140,22 +156,24 @@ export namespace openInvestigationCase {
 }
 
 /**
- * Open a new case mandate and validate charter gates before activation.
+ * Open a new investigation case with a charter mandate digest and initial status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} caseId
- * @param {ActionParam.PrimitiveType<"boolean">} [charterGatePassed]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} caseTitle
+ * @param {ActionParam.PrimitiveType<"timestamp">} [closedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entityId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} mandateTitle
- * @param {ActionParam.PrimitiveType<"timestamp">} openedAt
- * @param {ActionParam.PrimitiveType<"integer">} [priority]
+ * @param {ActionParam.PrimitiveType<"string">} mandateDigest
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace openInvestigationCase {
 export interface openInvestigationCase extends ActionDefinition<openInvestigationCase.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openInvestigationCase';
-    description: 'Open a new case mandate and validate charter gates before activation.';
+    description: 'Open a new investigation case with a charter mandate digest and initial status.';
     displayName: 'Open Investigation Case';
     modifiedEntities: {
       InvestigationCase: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tadori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objThreatActor = defineObject({
   apiName: "ThreatActor",
   displayName: "Threat Actor",
   pluralDisplayName: "Threat Actors",
-  description: "An adversary entity tracked by the Tadori observatory, sourced from OFAC and Malak trace feeds.",
+  description: "A tracked adversary entity ingested from threat intelligence feeds, OFAC listings, or Malak trace reports.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,11 +139,13 @@ export const objThreatActor = defineObject({
     riskScore: dbl(),
     firstSeen: ts(),
     isActive: bool(),
-    postId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +155,24 @@ export const objInvestigationCase = defineObject({
   apiName: "InvestigationCase",
   displayName: "Investigation Case",
   pluralDisplayName: "Investigation Cases",
-  description: "A formal case mandate opened by the Tadori system to investigate a threat cluster.",
-  primaryKeyPropertyApiName: "caseId",
-  titlePropertyApiName: "caseId",
+  description: "An open or closed case mandating attribution and trace analysis against one or more threat actors.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    caseId: str(),
-    mandateTitle: str(),
-    status: str(),
-    openedAt: ts(),
-    priority: int(),
-    charterGatePassed: bool(),
     entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    caseTitle: str(),
+    status: str(),
+    mandateDigest: str(),
+    openedAt: ts(),
+    closedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,47 +182,23 @@ export const objAttributionFinding = defineObject({
   apiName: "AttributionFinding",
   displayName: "Attribution Finding",
   pluralDisplayName: "Attribution Findings",
-  description: "An attribution result linking a threat actor to a specific action or infrastructure.",
-  primaryKeyPropertyApiName: "findingId",
-  titlePropertyApiName: "findingId",
+  description: "A discrete attribution result linking a threat actor to a specific social vector or infrastructure node.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    findingId: str(),
+    entityId: str(),
     confidence: dbl(),
     method: str(),
-    evidenceHash: str(),
-    determinedAt: ts(),
-    caseId: str(),
-    reviewId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTraceReport = defineObject({
-  apiName: "TraceReport",
-  displayName: "Trace Report",
-  pluralDisplayName: "Trace Reports",
-  description: "A Malak trace report documenting the full path of a threat through the mesh.",
-  primaryKeyPropertyApiName: "reportId",
-  titlePropertyApiName: "reportId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    reportId: str(),
-    traceDepth: int(),
-    sourceNode: str(),
-    destinationNode: str(),
-    generatedAt: ts(),
-    isComplete: bool(),
-    findingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    findingTimestamp: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,21 +208,48 @@ export const objSocialVector = defineObject({
   apiName: "SocialVector",
   displayName: "Social Vector",
   pluralDisplayName: "Social Vectors",
-  description: "A social media post or signal ingested from the social method pipeline.",
-  primaryKeyPropertyApiName: "postId",
-  titlePropertyApiName: "postId",
+  description: "A social media post or channel tracked through the state machine for adversary communication monitoring.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    postId: str(),
+    entityId: str(),
     platform: str(),
-    contentHash: str(),
-    postedAt: ts(),
-    ingestedAt: ts(),
-    isFlagged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    postContentDigest: str(),
+    stateMachineState: str(),
+    capturedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTraceReport = defineObject({
+  apiName: "TraceReport",
+  displayName: "Trace Report",
+  pluralDisplayName: "Trace Reports",
+  description: "A Malak trace report artifact documenting the full attribution chain from intake to finding.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    traceChainDigest: str(),
+    nodeCount: int(),
+    generatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,145 +259,193 @@ export const objSilenTadoriReview = defineObject({
   apiName: "SilenTadoriReview",
   displayName: "Silen Tadori Review",
   pluralDisplayName: "Silen Tadori Reviews",
-  description: "A review record produced by the Silen Tadori process for quality assurance on findings.",
-  primaryKeyPropertyApiName: "reviewId",
-  titlePropertyApiName: "reviewId",
+  description: "A governance review artifact recording Silen-mode oversight decisions on trace and attribution outputs.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    reviewId: str(),
+    entityId: str(),
     reviewerId: str(),
-    verdict: str(),
+    decision: str(),
     reviewedAt: ts(),
-    notes: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkActorAttributedToCase = defineLink({
-  apiName: "actorAttributedToCase",
+export const linkCaseTargetsActor = defineLink({
+  apiName: "caseTargetsActor",
   one: {
-    object: objThreatActor,
+    object: objInvestigationCase,
     metadata: {
-      apiName: "attributedCases",
-      displayName: "attributedCases",
-      pluralDisplayName: "attributedCases",
+      apiName: "targetedActors",
+      displayName: "targetedActors",
+      pluralDisplayName: "targetedActors",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objInvestigationCase,
+    object: objThreatActor,
     metadata: {
-      apiName: "actor",
-      displayName: "actor",
-      pluralDisplayName: "actor",
+      apiName: "targetingCase",
+      displayName: "targetingCase",
+      pluralDisplayName: "targetingCase",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCaseHasFinding = defineLink({
-  apiName: "caseHasFinding",
+export const linkActorLinkedToVector = defineLink({
+  apiName: "actorLinkedToVector",
   one: {
-    object: objInvestigationCase,
+    object: objThreatActor,
     metadata: {
-      apiName: "findings",
-      displayName: "findings",
-      pluralDisplayName: "findings",
+      apiName: "associatedVectors",
+      displayName: "associatedVectors",
+      pluralDisplayName: "associatedVectors",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAttributionFinding,
-    metadata: {
-      apiName: "case",
-      displayName: "case",
-      pluralDisplayName: "case",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "caseId",
-});
-
-export const linkFindingTracedByReport = defineLink({
-  apiName: "findingTracedByReport",
-  one: {
-    object: objAttributionFinding,
-    metadata: {
-      apiName: "traceReports",
-      displayName: "traceReports",
-      pluralDisplayName: "traceReports",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTraceReport,
-    metadata: {
-      apiName: "finding",
-      displayName: "finding",
-      pluralDisplayName: "finding",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "findingId",
-});
-
-export const linkSocialVectorLinkedToActor = defineLink({
-  apiName: "socialVectorLinkedToActor",
-  one: {
     object: objSocialVector,
     metadata: {
-      apiName: "linkedActors",
-      displayName: "linkedActors",
-      pluralDisplayName: "linkedActors",
+      apiName: "associatedActor",
+      displayName: "associatedActor",
+      pluralDisplayName: "associatedActor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkFindingAttributesActor = defineLink({
+  apiName: "findingAttributesActor",
+  one: {
+    object: objAttributionFinding,
+    metadata: {
+      apiName: "attributedActors",
+      displayName: "attributedActors",
+      pluralDisplayName: "attributedActors",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objThreatActor,
     metadata: {
-      apiName: "socialVector",
-      displayName: "socialVector",
-      pluralDisplayName: "socialVector",
+      apiName: "attributingFinding",
+      displayName: "attributingFinding",
+      pluralDisplayName: "attributingFinding",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "postId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkReviewCoversFinding = defineLink({
-  apiName: "reviewCoversFinding",
+export const linkReportCoversCase = defineLink({
+  apiName: "reportCoversCase",
   one: {
-    object: objSilenTadoriReview,
+    object: objTraceReport,
     metadata: {
-      apiName: "coveredFindings",
-      displayName: "coveredFindings",
-      pluralDisplayName: "coveredFindings",
+      apiName: "coveredCases",
+      displayName: "coveredCases",
+      pluralDisplayName: "coveredCases",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAttributionFinding,
+    object: objInvestigationCase,
     metadata: {
-      apiName: "review",
-      displayName: "review",
-      pluralDisplayName: "review",
+      apiName: "coveringReport",
+      displayName: "coveringReport",
+      pluralDisplayName: "coveringReport",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "reviewId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReviewGatesReport = defineLink({
+  apiName: "reviewGatesReport",
+  one: {
+    object: objSilenTadoriReview,
+    metadata: {
+      apiName: "gatedReports",
+      displayName: "gatedReports",
+      pluralDisplayName: "gatedReports",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTraceReport,
+    metadata: {
+      apiName: "gatingReview",
+      displayName: "gatingReview",
+      pluralDisplayName: "gatingReview",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tadoriThreatTraceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tadoriThreatTraceGovernedRecords",
+      displayName: "tadoriThreatTraceGovernedRecords",
+      pluralDisplayName: "tadoriThreatTraceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objThreatActor,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "tadoriThreatTraceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tadoriThreatTraceDomainItems",
+      displayName: "tadoriThreatTraceDomainItems",
+      pluralDisplayName: "tadoriThreatTraceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objThreatActor,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionIngestThreatActor = defineCreateObjectAction({
   objectType: objThreatActor,
   apiName: "ingest-threat-actor",
   displayName: "Ingest Threat Actor",
-  description: "Create or update a ThreatActor record from OFAC or Malak intelligence feeds.",
+  description: "Create a new ThreatActor record from an ingested intelligence feed or OFAC listing.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -365,13 +464,13 @@ export const actionOpenInvestigationCase = defineCreateObjectAction({
   objectType: objInvestigationCase,
   apiName: "open-investigation-case",
   displayName: "Open Investigation Case",
-  description: "Open a new case mandate and validate charter gates before activation.",
+  description: "Open a new investigation case with a charter mandate digest and initial status.",
   status: "active",
   parameterConfiguration: {
-    caseId: reqStr(),
-    mandateTitle: reqStr(),
+    entityId: reqStr(),
+    caseTitle: reqStr(),
     status: reqStr(),
-    openedAt: reqTs(),
+    mandateDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,13 +483,13 @@ export const actionRecordAttributionFinding = defineCreateObjectAction({
   objectType: objAttributionFinding,
   apiName: "record-attribution-finding",
   displayName: "Record Attribution Finding",
-  description: "Log an attribution result with confidence score and evidence hash.",
+  description: "Record a new attribution finding linking an actor to a social vector or infrastructure node.",
   status: "active",
   parameterConfiguration: {
-    findingId: reqStr(),
+    entityId: reqStr(),
     confidence: reqDbl(),
     method: reqStr(),
-    evidenceHash: reqStr(),
+    findingTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -403,13 +502,13 @@ export const actionGenerateTraceReport = defineCreateObjectAction({
   objectType: objTraceReport,
   apiName: "generate-trace-report",
   displayName: "Generate Trace Report",
-  description: "Produce a Malak trace report for a given attribution finding.",
+  description: "Generate a Malak trace report artifact from the current attribution chain for a case.",
   status: "active",
   parameterConfiguration: {
-    reportId: reqStr(),
-    traceDepth: reqInt(),
-    sourceNode: reqStr(),
-    destinationNode: reqStr(),
+    entityId: reqStr(),
+    traceChainDigest: reqStr(),
+    nodeCount: reqInt(),
+    generatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -422,12 +521,12 @@ export const actionSubmitSilenReview = defineCreateObjectAction({
   objectType: objSilenTadoriReview,
   apiName: "submit-silen-review",
   displayName: "Submit Silen Review",
-  description: "Submit a quality review verdict on an attribution finding.",
+  description: "Submit a Silen-mode governance review decision on a pending trace report.",
   status: "active",
   parameterConfiguration: {
-    reviewId: reqStr(),
+    entityId: reqStr(),
     reviewerId: reqStr(),
-    verdict: reqStr(),
+    decision: reqStr(),
     reviewedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

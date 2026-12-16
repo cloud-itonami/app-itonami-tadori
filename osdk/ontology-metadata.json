@@ -2,7 +2,7 @@
   "actionTypes": {
     "generate-trace-report": {
       "apiName": "generate-trace-report",
-      "description": "Produce a Malak trace report for a given attribution finding.",
+      "description": "Generate a Malak trace report artifact from the current attribution chain for a case.",
       "displayName": "Generate Trace Report",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,21 +29,21 @@
           "required": true,
           "typeClasses": []
         },
-        "destinationNode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DestinationNode",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -65,22 +74,13 @@
             }
           }
         },
-        "findingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FindingId",
-          "required": false,
-          "typeClasses": []
-        },
         "generatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "GeneratedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -118,39 +118,39 @@
             }
           }
         },
-        "isComplete": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsComplete",
-          "required": false,
-          "typeClasses": []
-        },
-        "reportId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReportId",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceNode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceNode",
-          "required": true,
-          "typeClasses": []
-        },
-        "traceDepth": {
+        "nodeCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TraceDepth",
+          "displayName": "NodeCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "traceChainDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TraceChainDigest",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +178,7 @@
     },
     "ingest-threat-actor": {
       "apiName": "ingest-threat-actor",
-      "description": "Create or update a ThreatActor record from OFAC or Malak intelligence feeds.",
+      "description": "Create a new ThreatActor record from an ingested intelligence feed or OFAC listing.",
       "displayName": "Ingest Threat Actor",
       "operations": [
         {
@@ -194,6 +194,15 @@
           "description": "",
           "displayName": "Alias",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -303,6 +312,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "originRegion": {
           "dataType": {
             "type": "string"
@@ -312,12 +330,12 @@
           "required": true,
           "typeClasses": []
         },
-        "postId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +372,7 @@
     },
     "open-investigation-case": {
       "apiName": "open-investigation-case",
-      "description": "Open a new case mandate and validate charter gates before activation.",
+      "description": "Open a new investigation case with a charter mandate digest and initial status.",
       "displayName": "Open Investigation Case",
       "operations": [
         {
@@ -363,21 +381,30 @@
         }
       ],
       "parameters": {
-        "caseId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CaseId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "caseTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CaseTitle",
           "required": true,
           "typeClasses": []
         },
-        "charterGatePassed": {
+        "closedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "CharterGatePassed",
+          "displayName": "ClosedAt",
           "required": false,
           "typeClasses": []
         },
@@ -405,7 +432,7 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -470,13 +497,22 @@
             }
           }
         },
-        "mandateTitle": {
+        "mandateDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MandateTitle",
+          "displayName": "MandateDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "openedAt": {
@@ -485,15 +521,15 @@
           },
           "description": "",
           "displayName": "OpenedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "priority": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Priority",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -530,7 +566,7 @@
     },
     "record-attribution-finding": {
       "apiName": "record-attribution-finding",
-      "description": "Log an attribution result with confidence score and evidence hash.",
+      "description": "Record a new attribution finding linking an actor to a social vector or infrastructure node.",
       "displayName": "Record Attribution Finding",
       "operations": [
         {
@@ -539,12 +575,12 @@
         }
       ],
       "parameters": {
-        "caseId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CaseId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -566,15 +602,6 @@
           "required": true,
           "typeClasses": []
         },
-        "determinedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeterminedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -584,12 +611,12 @@
           "required": true,
           "typeClasses": []
         },
-        "evidenceHash": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EvidenceHash",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -620,12 +647,12 @@
             }
           }
         },
-        "findingId": {
+        "findingTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "FindingId",
+          "displayName": "FindingTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -664,6 +691,15 @@
             }
           }
         },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
         "method": {
           "dataType": {
             "type": "string"
@@ -673,12 +709,21 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -706,7 +751,7 @@
     },
     "submit-silen-review": {
       "apiName": "submit-silen-review",
-      "description": "Submit a quality review verdict on an attribution finding.",
+      "description": "Submit a Silen-mode governance review decision on a pending trace report.",
       "displayName": "Submit Silen Review",
       "operations": [
         {
@@ -715,6 +760,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -724,12 +778,30 @@
           "required": true,
           "typeClasses": []
         },
+        "decision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Decision",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -795,22 +867,22 @@
             }
           }
         },
-        "notes": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Notes",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "reviewId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "reviewedAt": {
@@ -848,15 +920,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdict": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Verdict",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.submit-silen-review",
@@ -865,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tadori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AttributionFinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,29 +1039,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "case",
-          "cardinality": "ONE",
-          "displayName": "case",
-          "foreignKeyPropertyApiName": "caseId",
-          "linkTypeRid": "ri.InvestigationCase.case-has-finding.AttributionFinding",
-          "objectTypeApiName": "InvestigationCase",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "traceReports",
+          "apiName": "attributedActors",
           "cardinality": "MANY",
-          "displayName": "traceReports",
-          "linkTypeRid": "ri.AttributionFinding.finding-traced-by-report.TraceReport",
-          "objectTypeApiName": "TraceReport",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "review",
-          "cardinality": "ONE",
-          "displayName": "review",
-          "foreignKeyPropertyApiName": "reviewId",
-          "linkTypeRid": "ri.SilenTadoriReview.review-covers-finding.AttributionFinding",
-          "objectTypeApiName": "SilenTadoriReview",
+          "displayName": "attributedActors",
+          "linkTypeRid": "ri.AttributionFinding.finding-attributes-actor.ThreatActor",
+          "objectTypeApiName": "ThreatActor",
           "status": "ACTIVE"
         }
       ],
@@ -1014,7 +1051,7 @@
         "aliases": [],
         "apiName": "AttributionFinding",
         "datasources": [],
-        "description": "An attribution result linking a threat actor to a specific action or infrastructure.",
+        "description": "A discrete attribution result linking a threat actor to a specific social vector or infrastructure node.",
         "displayName": "Attribution Finding",
         "icon": {
           "color": "#2D72D2",
@@ -1022,14 +1059,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "findingId",
+        "primaryKey": "entityId",
         "properties": {
-          "caseId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CaseId",
-            "rid": "ri.AttributionFinding.caseId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AttributionFinding.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1060,18 +1097,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "determinedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DeterminedAt",
-            "rid": "ri.AttributionFinding.determinedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1084,12 +1109,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceHash": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EvidenceHash",
-            "rid": "ri.AttributionFinding.evidenceHash",
+            "displayName": "EntityId",
+            "rid": "ri.AttributionFinding.entityId",
             "status": {
               "type": "active"
             },
@@ -1108,12 +1133,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingId": {
+          "findingTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "FindingId",
-            "rid": "ri.AttributionFinding.findingId",
+            "displayName": "FindingTimestamp",
+            "rid": "ri.AttributionFinding.findingTimestamp",
             "status": {
               "type": "active"
             },
@@ -1132,6 +1157,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.AttributionFinding.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "method": {
             "dataType": {
               "type": "string"
@@ -1144,12 +1181,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.AttributionFinding.reviewId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AttributionFinding.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AttributionFinding.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1183,14 +1232,14 @@
         },
         "rid": "ri.AttributionFinding",
         "status": "ACTIVE",
-        "titleProperty": "findingId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "InvestigationCase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1199,20 +1248,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "actor",
-          "cardinality": "ONE",
-          "displayName": "actor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ThreatActor.actor-attributed-to-case.InvestigationCase",
+          "apiName": "targetedActors",
+          "cardinality": "MANY",
+          "displayName": "targetedActors",
+          "linkTypeRid": "ri.InvestigationCase.case-targets-actor.ThreatActor",
           "objectTypeApiName": "ThreatActor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "findings",
-          "cardinality": "MANY",
-          "displayName": "findings",
-          "linkTypeRid": "ri.InvestigationCase.case-has-finding.AttributionFinding",
-          "objectTypeApiName": "AttributionFinding",
+          "apiName": "coveringReport",
+          "cardinality": "ONE",
+          "displayName": "coveringReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TraceReport.report-covers-case.InvestigationCase",
+          "objectTypeApiName": "TraceReport",
           "status": "ACTIVE"
         }
       ],
@@ -1220,7 +1269,7 @@
         "aliases": [],
         "apiName": "InvestigationCase",
         "datasources": [],
-        "description": "A formal case mandate opened by the Tadori system to investigate a threat cluster.",
+        "description": "An open or closed case mandating attribution and trace analysis against one or more threat actors.",
         "displayName": "Investigation Case",
         "icon": {
           "color": "#2D72D2",
@@ -1228,26 +1277,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "caseId",
+        "primaryKey": "entityId",
         "properties": {
-          "caseId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CaseId",
-            "rid": "ri.InvestigationCase.caseId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InvestigationCase.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "charterGatePassed": {
+          "caseTitle": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CharterGatePassed",
-            "rid": "ri.InvestigationCase.charterGatePassed",
+            "displayName": "CaseTitle",
+            "rid": "ri.InvestigationCase.caseTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosedAt",
+            "rid": "ri.InvestigationCase.closedAt",
             "status": {
               "type": "active"
             },
@@ -1314,12 +1375,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mandateTitle": {
+          "mandateDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MandateTitle",
-            "rid": "ri.InvestigationCase.mandateTitle",
+            "displayName": "MandateDigest",
+            "rid": "ri.InvestigationCase.mandateDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InvestigationCase.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1338,12 +1411,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priority": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Priority",
-            "rid": "ri.InvestigationCase.priority",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InvestigationCase.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1389,14 +1462,14 @@
         },
         "rid": "ri.InvestigationCase",
         "status": "ACTIVE",
-        "titleProperty": "caseId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SilenTadoriReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1405,11 +1478,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredFindings",
+          "apiName": "gatedReports",
           "cardinality": "MANY",
-          "displayName": "coveredFindings",
-          "linkTypeRid": "ri.SilenTadoriReview.review-covers-finding.AttributionFinding",
-          "objectTypeApiName": "AttributionFinding",
+          "displayName": "gatedReports",
+          "linkTypeRid": "ri.SilenTadoriReview.review-gates-report.TraceReport",
+          "objectTypeApiName": "TraceReport",
           "status": "ACTIVE"
         }
       ],
@@ -1417,7 +1490,7 @@
         "aliases": [],
         "apiName": "SilenTadoriReview",
         "datasources": [],
-        "description": "A review record produced by the Silen Tadori process for quality assurance on findings.",
+        "description": "A governance review artifact recording Silen-mode oversight decisions on trace and attribution outputs.",
         "displayName": "Silen Tadori Review",
         "icon": {
           "color": "#2D72D2",
@@ -1425,8 +1498,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reviewId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenTadoriReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1439,12 +1524,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "decision": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Decision",
+            "rid": "ri.SilenTadoriReview.decision",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SilenTadoriReview.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SilenTadoriReview.entityId",
             "status": {
               "type": "active"
             },
@@ -1475,24 +1584,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notes": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Notes",
-            "rid": "ri.SilenTadoriReview.notes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenTadoriReview.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.SilenTadoriReview.reviewId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenTadoriReview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1546,30 +1655,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.SilenTadoriReview.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SilenTadoriReview",
         "status": "ACTIVE",
-        "titleProperty": "reviewId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SocialVector": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1578,10 +1675,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "linkedActors",
-          "cardinality": "MANY",
-          "displayName": "linkedActors",
-          "linkTypeRid": "ri.SocialVector.social-vector-linked-to-actor.ThreatActor",
+          "apiName": "associatedActor",
+          "cardinality": "ONE",
+          "displayName": "associatedActor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ThreatActor.actor-linked-to-vector.SocialVector",
           "objectTypeApiName": "ThreatActor",
           "status": "ACTIVE"
         }
@@ -1590,7 +1688,7 @@
         "aliases": [],
         "apiName": "SocialVector",
         "datasources": [],
-        "description": "A social media post or signal ingested from the social method pipeline.",
+        "description": "A social media post or channel tracked through the state machine for adversary communication monitoring.",
         "displayName": "Social Vector",
         "icon": {
           "color": "#2D72D2",
@@ -1598,14 +1696,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "postId",
+        "primaryKey": "entityId",
         "properties": {
-          "contentHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentHash",
-            "rid": "ri.SocialVector.contentHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialVector.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.SocialVector.capturedAt",
             "status": {
               "type": "active"
             },
@@ -1636,6 +1746,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SocialVector.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1660,24 +1782,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IngestedAt",
-            "rid": "ri.SocialVector.ingestedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isFlagged": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsFlagged",
-            "rid": "ri.SocialVector.isFlagged",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialVector.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1696,24 +1806,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
+          "postContentDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.SocialVector.postId",
+            "displayName": "PostContentDigest",
+            "rid": "ri.SocialVector.postContentDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PostedAt",
-            "rid": "ri.SocialVector.postedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialVector.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stateMachineState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StateMachineState",
+            "rid": "ri.SocialVector.stateMachineState",
             "status": {
               "type": "active"
             },
@@ -1747,14 +1869,14 @@
         },
         "rid": "ri.SocialVector",
         "status": "ACTIVE",
-        "titleProperty": "postId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ThreatActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1763,20 +1885,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "attributedCases",
-          "cardinality": "MANY",
-          "displayName": "attributedCases",
-          "linkTypeRid": "ri.ThreatActor.actor-attributed-to-case.InvestigationCase",
+          "apiName": "targetingCase",
+          "cardinality": "ONE",
+          "displayName": "targetingCase",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.InvestigationCase.case-targets-actor.ThreatActor",
           "objectTypeApiName": "InvestigationCase",
           "status": "ACTIVE"
         },
         {
-          "apiName": "socialVector",
-          "cardinality": "ONE",
-          "displayName": "socialVector",
-          "foreignKeyPropertyApiName": "postId",
-          "linkTypeRid": "ri.SocialVector.social-vector-linked-to-actor.ThreatActor",
+          "apiName": "associatedVectors",
+          "cardinality": "MANY",
+          "displayName": "associatedVectors",
+          "linkTypeRid": "ri.ThreatActor.actor-linked-to-vector.SocialVector",
           "objectTypeApiName": "SocialVector",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "attributingFinding",
+          "cardinality": "ONE",
+          "displayName": "attributingFinding",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AttributionFinding.finding-attributes-actor.ThreatActor",
+          "objectTypeApiName": "AttributionFinding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tadori-threat-trace-to-repository-anchor.ThreatActor",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tadori-threat-trace-to-canonical-parent.ThreatActor",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1784,7 +1933,7 @@
         "aliases": [],
         "apiName": "ThreatActor",
         "datasources": [],
-        "description": "An adversary entity tracked by the Tadori observatory, sourced from OFAC and Malak trace feeds.",
+        "description": "A tracked adversary entity ingested from threat intelligence feeds, OFAC listings, or Malak trace reports.",
         "displayName": "Threat Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1800,6 +1949,18 @@
             },
             "displayName": "Alias",
             "rid": "ri.ThreatActor.alias",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ThreatActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1890,6 +2051,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ThreatActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "originRegion": {
             "dataType": {
               "type": "string"
@@ -1902,12 +2075,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.ThreatActor.postId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ThreatActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1960,7 +2133,7 @@
     "TraceReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1969,12 +2142,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "finding",
+          "apiName": "coveredCases",
+          "cardinality": "MANY",
+          "displayName": "coveredCases",
+          "linkTypeRid": "ri.TraceReport.report-covers-case.InvestigationCase",
+          "objectTypeApiName": "InvestigationCase",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gatingReview",
           "cardinality": "ONE",
-          "displayName": "finding",
-          "foreignKeyPropertyApiName": "findingId",
-          "linkTypeRid": "ri.AttributionFinding.finding-traced-by-report.TraceReport",
-          "objectTypeApiName": "AttributionFinding",
+          "displayName": "gatingReview",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SilenTadoriReview.review-gates-report.TraceReport",
+          "objectTypeApiName": "SilenTadoriReview",
           "status": "ACTIVE"
         }
       ],
@@ -1982,7 +2163,7 @@
         "aliases": [],
         "apiName": "TraceReport",
         "datasources": [],
-        "description": "A Malak trace report documenting the full path of a threat through the mesh.",
+        "description": "A Malak trace report artifact documenting the full attribution chain from intake to finding.",
         "displayName": "Trace Report",
         "icon": {
           "color": "#2D72D2",
@@ -1990,26 +2171,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reportId",
+        "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.TraceReport.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TraceReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationNode": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DestinationNode",
-            "rid": "ri.TraceReport.destinationNode",
+            "displayName": "CreatedAt",
+            "rid": "ri.TraceReport.createdAt",
             "status": {
               "type": "active"
             },
@@ -2028,24 +2209,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.TraceReport.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.TraceReport.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingId",
-            "rid": "ri.TraceReport.findingId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.TraceReport.executionMode",
             "status": {
               "type": "active"
             },
@@ -2076,48 +2257,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isComplete": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsComplete",
-            "rid": "ri.TraceReport.isComplete",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reportId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReportId",
-            "rid": "ri.TraceReport.reportId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceNode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceNode",
-            "rid": "ri.TraceReport.sourceNode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "traceDepth": {
+          "nodeCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TraceDepth",
-            "rid": "ri.TraceReport.traceDepth",
+            "displayName": "NodeCount",
+            "rid": "ri.TraceReport.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TraceReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TraceReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "traceChainDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TraceChainDigest",
+            "rid": "ri.TraceReport.traceChainDigest",
             "status": {
               "type": "active"
             },
@@ -2151,57 +2332,179 @@
         },
         "rid": "ri.TraceReport",
         "status": "ACTIVE",
-        "titleProperty": "reportId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tadoriThreatTraceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tadoriThreatTraceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tadori-threat-trace-to-repository-anchor.ThreatActor",
+          "objectTypeApiName": "ThreatActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tadoriThreatTraceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tadoriThreatTraceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tadori-threat-trace-to-canonical-parent.ThreatActor",
+          "objectTypeApiName": "ThreatActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTadori",
-    "description": "Ontology for the Tadori KOTOBA mesh application that ingests, attributes, and traces threat intelligence across actors, cases, and social vectors.",
-    "displayName": "Tadori Threat Observatory",
+    "description": "Domain ontology for the Tadori observatory system that ingests, attributes, and traces threat actors across social vectors and investigation cases using Kotoba S-form governance.",
+    "displayName": "Tadori Threat Trace Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tadori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

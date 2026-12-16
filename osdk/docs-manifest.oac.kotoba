@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-tadori
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.tadorithreattrace.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-tadori")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 19023)
+    (:md/sha256 "d075b5d4bf7775e227c89b57d2c34d53062fdcbe2af1e06384d857bbda3f47f0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/lexicons.md")
+    (:md/role :doc)
+    (:md/bytes 1295)
+    (:md/sha256 "e0fdd1f1b0bf2afb54516c8ecebd755acd271f66792d032bb1029be6be1f65ce"))
+
+)

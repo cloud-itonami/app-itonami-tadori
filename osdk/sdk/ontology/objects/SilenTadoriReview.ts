@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AttributionFinding } from './AttributionFinding.js';
+import type { TraceReport } from './TraceReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,31 @@ import type {
 
 export namespace SilenTadoriReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'decision'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'notes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewedAt'
     | 'reviewerId'
-    | 'reviewId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verdict';
+    | 'validationDigest';
 
   export interface Links {
-    readonly coveredFindings: AttributionFinding.ObjectSet;
+    readonly gatedReports: TraceReport.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +51,21 @@ export namespace SilenTadoriReview {
     /**
      *   property status: active
      *
+     *   display name: 'Decision'
+     */
+    readonly decision: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,9 +81,15 @@ export namespace SilenTadoriReview {
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,12 +105,6 @@ export namespace SilenTadoriReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
-     */
-    readonly reviewId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -94,12 +114,6 @@ export namespace SilenTadoriReview {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -121,16 +135,16 @@ export interface SilenTadoriReview extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SilenTadoriReview';
-  primaryKeyApiName: 'reviewId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SilenTadoriReview.ObjectSet;
     props: SilenTadoriReview.Props;
     linksType: SilenTadoriReview.Links;
     strictProps: SilenTadoriReview.StrictProps;
-    requiredProps: 'reviewId';
+    requiredProps: 'entityId';
     apiName: 'SilenTadoriReview';
-    description: 'A review record produced by the Silen Tadori process for quality assurance on findings.';
+    description: 'A governance review artifact recording Silen-mode oversight decisions on trace and attribution outputs.';
     displayName: 'Silen Tadori Review';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface SilenTadoriReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredFindings: $ObjectMetadata.Link<AttributionFinding, true>;
+      gatedReports: $ObjectMetadata.Link<TraceReport, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reviewId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +180,21 @@ export interface SilenTadoriReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Decision'
+       */
+      decision: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,9 +210,15 @@ export interface SilenTadoriReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'OntologyVerificationState'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,12 +234,6 @@ export interface SilenTadoriReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
-       */
-      reviewId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -211,16 +243,10 @@ export interface SilenTadoriReview extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SilenTadoriReview';
     status: 'ACTIVE';
-    titleProperty: 'reviewId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const SilenTadoriReview = {
   type: 'object',
   apiName: 'SilenTadoriReview',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reviewId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SilenTadoriReview',

@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAttributionFinding {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    caseId: {
-      displayName: 'CaseId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,20 +29,14 @@ export namespace recordAttributionFinding {
       nullable: false;
       type: 'timestamp';
     };
-    determinedAt: {
-      displayName: 'DeterminedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    evidenceHash: {
-      displayName: 'EvidenceHash';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,11 +47,11 @@ export namespace recordAttributionFinding {
       nullable: false;
       type: 'string';
     };
-    findingId: {
-      displayName: 'FindingId';
+    findingTimestamp: {
+      displayName: 'FindingTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -65,14 +59,26 @@ export namespace recordAttributionFinding {
       nullable: false;
       type: 'string';
     };
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     method: {
       displayName: 'Method';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewId: {
-      displayName: 'ReviewId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace recordAttributionFinding {
   };
 
   /**
-   * Log an attribution result with confidence score and evidence hash.
+   * Record a new attribution finding linking an actor to a social vector or infrastructure node.
    */
   export interface Params {
-    readonly caseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly confidence: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly determinedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evidenceHash: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingId: ActionParam.PrimitiveType<'string'>;
+    readonly findingTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly method: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace recordAttributionFinding {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log an attribution result with confidence score and evidence hash.
+     * Record a new attribution finding linking an actor to a social vector or infrastructure node.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAttributionFinding.Params,
@@ -140,30 +148,31 @@ export namespace recordAttributionFinding {
 }
 
 /**
- * Log an attribution result with confidence score and evidence hash.
+ * Record a new attribution finding linking an actor to a social vector or infrastructure node.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [caseId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidence
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [determinedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} evidenceHash
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} findingId
+ * @param {ActionParam.PrimitiveType<"timestamp">} findingTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
  * @param {ActionParam.PrimitiveType<"string">} method
- * @param {ActionParam.PrimitiveType<"string">} [reviewId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAttributionFinding extends ActionDefinition<recordAttributionFinding.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAttributionFinding';
-    description: 'Log an attribution result with confidence score and evidence hash.';
+    description: 'Record a new attribution finding linking an actor to a social vector or infrastructure node.';
     displayName: 'Record Attribution Finding';
     modifiedEntities: {
       AttributionFinding: {

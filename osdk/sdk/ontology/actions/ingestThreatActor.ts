@@ -17,6 +17,12 @@ export namespace ingestThreatActor {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,14 +65,20 @@ export namespace ingestThreatActor {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     originRegion: {
       displayName: 'OriginRegion';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    postId: {
-      displayName: 'PostId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,10 +104,12 @@ export namespace ingestThreatActor {
   };
 
   /**
-   * Create or update a ThreatActor record from OFAC or Malak intelligence feeds.
+   * Create a new ThreatActor record from an ingested intelligence feed or OFAC listing.
    */
   export interface Params {
     readonly alias: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,9 +125,11 @@ export namespace ingestThreatActor {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly originRegion: ActionParam.PrimitiveType<'string'>;
 
-    readonly postId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly riskScore: ActionParam.PrimitiveType<'double'>;
 
@@ -125,7 +141,7 @@ export namespace ingestThreatActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a ThreatActor record from OFAC or Malak intelligence feeds.
+     * Create a new ThreatActor record from an ingested intelligence feed or OFAC listing.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestThreatActor.Params,
@@ -140,13 +156,14 @@ export namespace ingestThreatActor {
 }
 
 /**
- * Create or update a ThreatActor record from OFAC or Malak intelligence feeds.
+ * Create a new ThreatActor record from an ingested intelligence feed or OFAC listing.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} alias
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -154,8 +171,9 @@ export namespace ingestThreatActor {
  * @param {ActionParam.PrimitiveType<"timestamp">} [firstSeen]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} originRegion
- * @param {ActionParam.PrimitiveType<"string">} [postId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} riskScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace ingestThreatActor {
 export interface ingestThreatActor extends ActionDefinition<ingestThreatActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestThreatActor';
-    description: 'Create or update a ThreatActor record from OFAC or Malak intelligence feeds.';
+    description: 'Create a new ThreatActor record from an ingested intelligence feed or OFAC listing.';
     displayName: 'Ingest Threat Actor';
     modifiedEntities: {
       ThreatActor: {
